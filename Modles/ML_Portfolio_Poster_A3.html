@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Project Portfolio – A3 Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  /* A3 = 297mm × 420mm → at 96dpi → 1122px × 1587px */
+  .poster {
+    width: 1122px;
+    min-height: fit-content;
+    background: linear-gradient(160deg, #0b1e3f 0%, #0d2b5e 40%, #0a1a3a 100%);
+    border: 3px solid #1e90ff;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 60px rgba(30,144,255,0.4);
+    padding-bottom: 10px;
+  }
+
+  /* Decorative circuit-board lines */
+  .poster::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(30,144,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,144,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* ===== COLLEGE HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #f5e6c8 0%, #f0d9a8 40%, #e8c97a 60%, #f0d9a8 80%, #f5e6c8 100%);
+    border-bottom: 4px solid #c8860a;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Left diagonal stripe decoration */
+  .header::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 58px;
+    background: repeating-linear-gradient(
+      135deg,
+      #c8640a 0px, #c8640a 8px,
+      #e8a030 8px, #e8a030 16px,
+      #b85608 16px, #b85608 24px
+    );
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+  }
+  /* Right diagonal stripe decoration */
+  .header::after {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0; width: 58px;
+    background: repeating-linear-gradient(
+      45deg,
+      #c8640a 0px, #c8640a 8px,
+      #e8a030 8px, #e8a030 16px,
+      #b85608 16px, #b85608 24px
+    );
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .header-inner {
+    margin: 0 62px;
+    padding: 10px 16px 10px;
+  }
+
+  .header-top {
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1.5px solid #c8860a;
+    padding-bottom: 8px; margin-bottom: 8px;
+  }
+
+  /* College logo placeholder - octagon shape */
+  .college-logo {
+    width: 62px; height: 62px; flex-shrink: 0;
+    background: linear-gradient(135deg, #8b1a1a, #6b0f0f);
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    border: 2px solid #c8860a;
+  }
+  .college-logo::after {
+    content: '\f013';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 28px; color: #f0d060;
+    text-shadow: 0 0 6px rgba(200,134,10,0.6);
+  }
+
+  .college-name-block { flex: 1; text-align: center; }
+  .college-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px; font-weight: 800;
+    color: #3a1a00;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .college-dept {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: #7a3a00;
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Bottom details row */
+  .header-details {
+    display: flex; align-items: flex-start; gap: 0;
+  }
+
+  .submitted-block { flex: 1; }
+  .detail-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: #7a3a00; margin-bottom: 4px;
+    text-align: center;
+  }
+  .detail-row {
+    display: flex; gap: 0; align-items: baseline;
+    font-size: 9.5px; color: #3a1a00; line-height: 1.7;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .detail-name  { min-width: 140px; font-weight: 700; }
+  .detail-id    { min-width: 90px; color: #5a2a00; }
+  .detail-email { color: #1a5a8a; }
+
+  .divider-v {
+    width: 1px; background: #c8860a;
+    margin: 0 20px; align-self: stretch;
+    min-height: 44px;
+  }
+
+  .mentors-block { }
+  .mentors-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px 20px;
+    font-size: 9.5px; color: #3a1a00;
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.8;
+  }
+  .mentor-name { font-weight: 700; }
+
+  /* ===== INTRO SECTION ===== */
+  .intro {
+    margin: 14px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(30,144,255,0.3);
+    border-radius: 8px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .intro-left { flex: 1; }
+  .intro-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px; font-weight: 800;
+    color: #fff; letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .intro-title .icon { font-size: 18px; }
+  .intro-title .icon i {
+    background: linear-gradient(135deg, #00cfff, #1e90ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 4px rgba(0, 207, 255, 0.6));
+  }
+  .intro-desc {
+    font-size: 11px; color: #b0cce8; line-height: 1.5;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .algo-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 8px; flex-wrap: wrap;
+  }
+  .algo-label { font-size: 10px; font-weight: 700; color: #7ec8f8; text-transform: uppercase; letter-spacing: 1px; }
+  .algo-badge {
+    background: rgba(30,144,255,0.15);
+    border: 1px solid rgba(30,144,255,0.4);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px; font-weight: 600;
+    color: #00cfff;
+  }
+  .intro-visual {
+    display: flex; gap: 8px;
+  }
+  .neural-svg { opacity: 0.7; }
+
+  /* ===== PROJECTS GRID ===== */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 10px 20px;
+  }
+
+  .proj-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(30,144,255,0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proj-header {
+    padding: 10px 8px 8px;
+    text-align: center;
+    border-bottom: 1px solid rgba(30,144,255,0.2);
+  }
+  .proj-number {
+    display: inline-block;
+    background: linear-gradient(135deg, #1e90ff, #00cfff);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px; font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  .proj-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .proj-subtitle {
+    font-size: 9px; color: #7ec8f8;
+    margin-top: 3px; font-weight: 600;
+  }
+  .proj-icon {
+    font-size: 30px;
+    margin: 6px 0 2px;
+    display: block;
+  }
+
+  .proj-body { padding: 8px; flex: 1; }
+
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px; font-weight: 800;
+    color: #1e90ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 8px 0 3px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(30,144,255,0.25);
+  }
+  .section-label:first-child { margin-top: 2px; }
+
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    font-size: 9px; color: #c8ddf0; line-height: 1.4;
+    padding: 1px 0 1px 10px;
+    position: relative;
+  }
+  .bullet-list li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: #00cfff; font-size: 8px;
+  }
+
+  /* Colour accents per project */
+  .p1 .proj-header { background: linear-gradient(135deg, rgba(255,100,100,0.15), rgba(255,50,50,0.05)); border-top: 3px solid #ff6464; }
+  .p2 .proj-header { background: linear-gradient(135deg, rgba(80,200,120,0.15), rgba(30,180,80,0.05)); border-top: 3px solid #50c878; }
+  .p3 .proj-header { background: linear-gradient(135deg, rgba(255,180,50,0.15), rgba(255,140,0,0.05)); border-top: 3px solid #ffb432; }
+  .p4 .proj-header { background: linear-gradient(135deg, rgba(180,100,255,0.15), rgba(140,50,230,0.05)); border-top: 3px solid #b464ff; }
+  .p5 .proj-header { background: linear-gradient(135deg, rgba(0,200,230,0.15), rgba(0,150,200,0.05)); border-top: 3px solid #00c8e6; }
+
+  .p1 .section-label { color: #ff8080; }
+  .p2 .section-label { color: #50c878; }
+  .p3 .section-label { color: #ffb432; }
+  .p4 .section-label { color: #cc88ff; }
+  .p5 .section-label { color: #00c8e6; }
+
+  .p1 .bullet-list li::before { color: #ff8080; }
+  .p2 .bullet-list li::before { color: #50c878; }
+  .p3 .bullet-list li::before { color: #ffb432; }
+  .p4 .bullet-list li::before { color: #cc88ff; }
+  .p5 .bullet-list li::before { color: #00c8e6; }
+
+  .p1 .proj-icon i { color: #ff6464; filter: drop-shadow(0 0 6px rgba(255,100,100,0.6)); }
+  .p2 .proj-icon i { color: #50c878; filter: drop-shadow(0 0 6px rgba(80,200,120,0.6)); }
+  .p3 .proj-icon i { color: #ffb432; filter: drop-shadow(0 0 6px rgba(255,180,50,0.6)); }
+  .p4 .proj-icon i { color: #b464ff; filter: drop-shadow(0 0 6px rgba(180,100,255,0.6)); }
+  .p5 .proj-icon i { color: #00c8e6; filter: drop-shadow(0 0 6px rgba(0,200,230,0.6)); }
+
+  /* ===== BOTTOM IMPACT ROW ===== */
+  .impact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 20px 0;
+  }
+
+  .impact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(30,144,255,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .impact-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 800;
+    color: #fff; text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .impact-title .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    display: inline-block;
+  }
+  .social .impact-title .dot { background: #50c878; box-shadow: 0 0 8px #50c878; }
+  .industrial .impact-title .dot { background: #ff8c42; box-shadow: 0 0 8px #ff8c42; }
+
+  .impact-text { font-size: 10.5px; color: #b0cce8; line-height: 1.6; text-align: center; }
+  .impact-icons { display: flex; justify-content: center; gap: 12px; margin-top: 8px; font-size: 22px; }
+  .impact-icons i { transition: transform 0.3s; }
+  .impact-icons i:hover { transform: scale(1.2); filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)); }
+
+  .social .impact-icons i:nth-child(1) { color: #00cfff; }
+  .social .impact-icons i:nth-child(2) { color: #ff6b6b; }
+  .social .impact-icons i:nth-child(3) { color: #feca57; }
+  .social .impact-icons i:nth-child(4) { color: #ff9f43; }
+  .social .impact-icons i:nth-child(5) { color: #1dd1a1; }
+
+  .industrial .impact-icons i:nth-child(1) { color: #b2bec3; }
+  .industrial .impact-icons i:nth-child(2) { color: #10ac84; }
+  .industrial .impact-icons i:nth-child(3) { color: #feca57; }
+  .industrial .impact-icons i:nth-child(4) { color: #0984e3; }
+  .industrial .impact-icons i:nth-child(5) { color: #00cec9; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    margin: 10px 20px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .members-card {
+    background: rgba(30,144,255,0.1);
+    border: 1px solid rgba(30,144,255,0.4);
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .members-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 800;
+    color: #00cfff; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .members-list { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .member {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px; font-weight: 700; color: #fff;
+    background: rgba(30,144,255,0.15);
+    border: 1px solid rgba(30,144,255,0.3);
+    border-radius: 20px;
+    padding: 3px 12px;
+  }
+  .member span { color: #7ec8f8; font-size: 9px; display: block; }
+
+  .branding-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(30,144,255,0.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-around;
+  }
+  .brand-item {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px; font-weight: 700;
+    color: #7ec8f8; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .brand-item .bicon { font-size: 22px; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- COLLEGE HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <!-- Top: Logo + College Name -->
+      <div class="header-top">
+        <img src="C:\Users\hp\Desktop\MODELS\flask_app\Modles\logo.png" class="college-logo"></img>
+        <div class="college-name-block">
+          <div class="college-name">Shri Govindram Seksaria Institute of Technology and Science</div>
+          <div class="college-dept">Department of Information Technology</div>
+        </div>
+        <img src="C:\Users\hp\Desktop\MODELS\flask_app\Modles\logo.png" style="visibility: hidden;" class="college-logo"></img>
+      </div>
+      <!-- Bottom: Submitted By + Mentors -->
+      <div class="header-details">
+        <div class="submitted-block">
+          <div class="detail-heading">Submitted By:</div>
+          <div class="detail-row"><span class="detail-name">Darshil Vatyani</span><span class="detail-id">0801EC231035</span><span class="detail-email">darshilvatyani@gmail.com</span></div>
+          <div class="detail-row"><span class="detail-name">Shaurya jain</span><span class="detail-id">0801ME231095</span><span class="detail-email">jainshaurya2706@gmail.com</span></div>
+          <div class="detail-row"><span class="detail-name">Palkesh Prajapati</span><span class="detail-id">0801IT243D08</span><span class="detail-email">palkeshprajapati88@gmail.com</span></div>
+        </div>
+        <div class="divider-v"></div>
+        <div class="mentors-block">
+          <div class="detail-heading">Mentors:</div>
+          <div class="mentors-grid">
+            <span class="mentor-name">Dr. K. K. Sharma</span>
+            <span class="mentor-name">Dr. Upendra Singh</span>
+            <span class="mentor-name">Dr. Lalit Purohit</span>
+            <span class="mentor-name">Mr. Akshay Gupta</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-left">
+      <div class="intro-title"><span class="icon"><i class="fa-solid fa-microscope"></i></span> Introduction</div>
+      <div class="intro-desc">Overview of innovative machine learning applications using advanced deep learning algorithms<br>for social welfare, healthcare, security, and intelligent automation.</div>
+      <div class="algo-row">
+        <span class="algo-label">Key Algorithms:</span>
+        <span class="algo-badge">TensorFlow / Keras</span>
+        <span class="algo-badge">scikit-learn</span>
+        <span class="algo-badge">BERT / Transformers</span>
+        <span class="algo-badge">MobileNetV2</span>
+        <span class="algo-badge">CNN + LSTM</span>
+        <span class="algo-badge">Python</span>
+      </div>
+    </div>
+    <div class="intro-visual">
+      <!-- Simple neural net SVG -->
+      <svg class="neural-svg" width="110" height="80" viewBox="0 0 110 80">
+        <defs>
+          <radialGradient id="ng" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00cfff" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#1e90ff" stop-opacity="0.3"/>
+          </radialGradient>
+        </defs>
+        <!-- Connections -->
+        <g stroke="#1e90ff" stroke-width="0.7" opacity="0.4">
+          <line x1="15" y1="15" x2="40" y2="10"/><line x1="15" y1="15" x2="40" y2="27"/>
+          <line x1="15" y1="40" x2="40" y2="10"/><line x1="15" y1="40" x2="40" y2="27"/>
+          <line x1="15" y1="40" x2="40" y2="45"/><line x1="15" y1="65" x2="40" y2="45"/>
+          <line x1="15" y1="65" x2="40" y2="63"/><line x1="40" y1="10" x2="70" y2="20"/>
+          <line x1="40" y1="27" x2="70" y2="20"/><line x1="40" y1="27" x2="70" y2="40"/>
+          <line x1="40" y1="45" x2="70" y2="40"/><line x1="40" y1="45" x2="70" y2="58"/>
+          <line x1="40" y1="63" x2="70" y2="58"/><line x1="70" y1="20" x2="95" y2="30"/>
+          <line x1="70" y1="40" x2="95" y2="30"/><line x1="70" y1="40" x2="95" y2="52"/>
+          <line x1="70" y1="58" x2="95" y2="52"/>
+        </g>
+        <!-- Nodes -->
+        <circle cx="15" cy="15" r="5" fill="url(#ng)"/>
+        <circle cx="15" cy="40" r="5" fill="url(#ng)"/>
+        <circle cx="15" cy="65" r="5" fill="url(#ng)"/>
+        <circle cx="40" cy="10" r="5" fill="url(#ng)"/>
+        <circle cx="40" cy="27" r="5" fill="url(#ng)"/>
+        <circle cx="40" cy="45" r="5" fill="url(#ng)"/>
+        <circle cx="40" cy="63" r="5" fill="url(#ng)"/>
+        <circle cx="70" cy="20" r="5" fill="#1e90ff"/>
+        <circle cx="70" cy="40" r="5" fill="#1e90ff"/>
+        <circle cx="70" cy="58" r="5" fill="#1e90ff"/>
+        <circle cx="95" cy="30" r="6" fill="#00cfff" opacity="0.9"/>
+        <circle cx="95" cy="52" r="6" fill="#00cfff" opacity="0.9"/>
+      </svg>
+      <!-- Waveform SVG -->
+      <svg class="neural-svg" width="80" height="80" viewBox="0 0 80 80">
+        <polyline points="0,40 8,40 12,20 16,58 20,30 24,50 28,35 32,45 36,15 40,62 44,30 48,52 52,38 56,42 60,25 64,55 68,38 72,42 80,40"
+          fill="none" stroke="#00cfff" stroke-width="1.5" opacity="0.7"/>
+        <polyline points="0,40 8,40 12,30 16,50 20,35 24,46 28,38 32,44 36,25 40,55 44,35 48,48 52,40 56,41 60,32 64,50 68,40 72,42 80,40"
+          fill="none" stroke="#ff6464" stroke-width="1" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- PROJECT CARDS -->
+  <div class="projects">
+
+    <!-- PROJECT 1: Gender Recognition by Voice -->
+    <div class="proj-card p1">
+      <div class="proj-header">
+        <div class="proj-number">1ST PROJECT</div>
+        <span class="proj-icon"><i class="fa-solid fa-microphone-lines"></i></span>
+        <div class="proj-title">Gender Recognition<br>by Voice</div>
+        <div class="proj-subtitle">using CNN + Mel-Spectrogram</div>
+      </div>
+      <div class="proj-body">
+        <div class="section-label">Algorithm Use</div>
+        <ul class="bullet-list">
+          <li>Deep CNN with TensorFlow/Keras</li>
+          <li>Mel-spectrogram feature extraction via Librosa</li>
+          <li>Binary classification (Male / Female)</li>
+          <li>Data augmentation & MD5 deduplication</li>
+        </ul>
+        <div class="section-label">Advantages</div>
+        <ul class="bullet-list">
+          <li>Real-time audio processing</li>
+          <li>Robust to noise via spectrogram</li>
+          <li>Handles large audio datasets</li>
+          <li>High accuracy with minimal features</li>
+        </ul>
+        <div class="section-label">Application</div>
+        <ul class="bullet-list">
+          <li>Smart voice assistants</li>
+          <li>Security & access control</li>
+          <li>Targeted voice-based ads</li>
+          <li>Healthcare vocal analysis</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Human Face Emotions -->
+    <div class="proj-card p2">
+      <div class="proj-header">
+        <div class="proj-number">2ND PROJECT</div>
+        <span class="proj-icon"><i class="fa-regular fa-face-smile"></i></span>
+        <div class="proj-title">Human Face<br>Emotions Classification</div>
+        <div class="proj-subtitle">using CNN (FER-2013)</div>
+      </div>
+      <div class="proj-body">
+        <div class="section-label">Algorithm Use</div>
+        <ul class="bullet-list">
+          <li>Custom CNN (Conv2D + Pooling)</li>
+          <li>ImageDataGenerator augmentation</li>
+          <li>7 classes: Angry, Disgust, Fear,<br>Happy, Sad, Surprise, Neutral</li>
+          <li>Adam optimizer, EarlyStopping</li>
+        </ul>
+        <div class="section-label">Advantages</div>
+        <ul class="bullet-list">
+          <li>Lightweight grayscale model</li>
+          <li>Real-time detection capable</li>
+          <li>Robust with data augmentation</li>
+          <li>Automated emotion labels</li>
+        </ul>
+        <div class="section-label">Application</div>
+        <ul class="bullet-list">
+          <li>Mental health monitoring</li>
+          <li>Driver drowsiness detection</li>
+          <li>Human-computer interaction</li>
+          <li>Retail customer analytics</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: ALS Classification -->
+    <div class="proj-card p3">
+      <div class="proj-header">
+        <div class="proj-number">3RD PROJECT</div>
+        <span class="proj-icon"><i class="fa-solid fa-brain"></i></span>
+        <div class="proj-title">ALS Patient<br>Classification</div>
+        <div class="proj-subtitle">using Logistic Regression</div>
+      </div>
+      <div class="proj-body">
+        <div class="section-label">Algorithm Use</div>
+        <ul class="bullet-list">
+          <li>Logistic Regression (Binary)</li>
+          <li>scikit-learn pipeline</li>
+          <li>Voice phonation feature analysis</li>
+          <li>128 sustained vowel samples</li>
+        </ul>
+        <div class="section-label">Advantages</div>
+        <ul class="bullet-list">
+          <li>Interpretable & explainable</li>
+          <li>Fast training & inference</li>
+          <li>Low data requirement</li>
+          <li>Non-invasive diagnosis</li>
+        </ul>
+        <div class="section-label">Application</div>
+        <ul class="bullet-list">
+          <li>Early ALS screening tool</li>
+          <li>Remote patient monitoring</li>
+          <li>Clinical decision support</li>
+          <li>Neurological research aid</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROJECT 4: English Poem Classification -->
+    <div class="proj-card p4">
+      <div class="proj-header">
+        <div class="proj-number">4TH PROJECT</div>
+        <span class="proj-icon"><i class="fa-solid fa-scroll"></i></span>
+        <div class="proj-title">English Poem<br>Emotion Classification</div>
+        <div class="proj-subtitle">using BERT Fine-Tuning</div>
+      </div>
+      <div class="proj-body">
+        <div class="section-label">Algorithm Use</div>
+        <ul class="bullet-list">
+          <li>BERT Transformer fine-tuning</li>
+          <li>Hugging Face Transformers</li>
+          <li>NLP text preprocessing & cleaning</li>
+          <li>Multi-class genre classification</li>
+        </ul>
+        <div class="section-label">Advantages</div>
+        <ul class="bullet-list">
+          <li>State-of-the-art NLP accuracy</li>
+          <li>Context-aware understanding</li>
+          <li>Handles long poem sequences</li>
+          <li>Transfer learning efficiency</li>
+        </ul>
+        <div class="section-label">Application</div>
+        <ul class="bullet-list">
+          <li>Literary content tagging</li>
+          <li>Sentiment analysis in art</li>
+          <li>Creative writing platforms</li>
+          <li>Education & poetry archives</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROJECT 5: Real Life Violence Detection -->
+    <div class="proj-card p5">
+      <div class="proj-header">
+        <div class="proj-number">5TH PROJECT</div>
+        <span class="proj-icon"><i class="fa-solid fa-camera"></i></span>
+        <div class="proj-title">Real Life Violence<br>Detection</div>
+        <div class="proj-subtitle">using MobileNetV2 + LSTM</div>
+      </div>
+      <div class="proj-body">
+        <div class="section-label">Algorithm Use</div>
+        <ul class="bullet-list">
+          <li>MobileNetV2 feature extractor</li>
+          <li>LSTM for temporal modeling</li>
+          <li>2000 videos (50/50 split)</li>
+          <li>Frame-level CNN → sequence LSTM</li>
+        </ul>
+        <div class="section-label">Advantages</div>
+        <ul class="bullet-list">
+          <li>Efficient 2-stage pipeline</li>
+          <li>Temporal pattern recognition</li>
+          <li>Scalable to CCTV streams</li>
+          <li>Fast Colab training (~25 min)</li>
+        </ul>
+        <div class="section-label">Application</div>
+        <ul class="bullet-list">
+          <li>CCTV security systems</li>
+          <li>Public safety monitoring</li>
+          <li>Smart city surveillance</li>
+          <li>Automated alert systems</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- IMPACT ROW -->
+  <div class="impact-row">
+    <div class="impact-card social">
+      <div class="impact-title"><span class="dot"></span> Social Impact</div>
+      <div class="impact-text">Improved healthcare through non-invasive ALS and emotion diagnostics. Enhanced public safety via real-time violence detection. Inclusive technology for voice and facial expression recognition across diverse populations. Preservation of literary and linguistic culture through AI-powered poetry analysis.</div>
+      <div class="impact-icons"><i class="fa-solid fa-earth-americas"></i> <i class="fa-solid fa-house-medical"></i> <i class="fa-solid fa-shield-halved"></i> <i class="fa-solid fa-book"></i> <i class="fa-solid fa-users"></i></div>
+    </div>
+    <div class="impact-card industrial">
+      <div class="impact-title"><span class="dot"></span> Industrial Impact</div>
+      <div class="impact-text">Enhanced operational efficiency in security and surveillance through automated violence detection. Smart retail analytics via facial emotion recognition. Voice-based authentication for banking and enterprise systems. AI-driven clinical tools for faster and accurate neurological assessments and data-driven decisions.</div>
+      <div class="impact-icons"><i class="fa-solid fa-industry"></i> <i class="fa-solid fa-chart-line"></i> <i class="fa-solid fa-lock"></i> <i class="fa-solid fa-satellite-dish"></i> <i class="fa-solid fa-robot"></i></div>
+    </div>
+  </div>
+    </div>
+    <div class="bran

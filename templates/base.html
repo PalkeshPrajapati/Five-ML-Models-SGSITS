@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ML Models Hub{% endblock %}</title>
+    <meta name="description" content="AI-powered prediction hub with 5 machine learning models for Audio, Video, Image, Text, and Numeric data analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">ML Hub</span>
+        </a>
+        <div class="nav-links">
+            <a href="/audio" class="nav-link {% if request.path == '/audio' %}active{% endif %}">
+                <span class="nav-icon">🎙️</span> Audio
+            </a>
+            <a href="/video" class="nav-link {% if request.path == '/video' %}active{% endif %}">
+                <span class="nav-icon">🎬</span> Video
+            </a>
+            <a href="/image" class="nav-link {% if request.path == '/image' %}active{% endif %}">
+                <span class="nav-icon">🖼️</span> Image
+            </a>
+            <a href="/text" class="nav-link {% if request.path == '/text' %}active{% endif %}">
+                <span class="nav-icon">📝</span> Text
+            </a>
+            <a href="/numeric" class="nav-link {% if request.path == '/numeric' %}active{% endif %}">
+                <span class="nav-icon">🔢</span> Numeric
+            </a>
+            <button id="theme-toggle" class="nav-link" style="border: none; background: transparent; cursor: pointer; font-family: inherit;">
+                <span class="nav-icon" id="theme-icon">☀️</span> <span class="theme-text">Light Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ML Models Hub &mdash; Powered by TensorFlow, PyTorch & scikit-learn</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,14 @@
+Text - Poem:
+https://www.kaggle.com/datasets/abdelrahmanekhaldi/english-poem-dataset
+
+Numeric - ALS:
+https://www.kaggle.com/datasets/daniilkrasnoproshin/amyotrophic-lateral-sclerosis-als
+
+Image - Human face emotion
+https://www.kaggle.com/datasets/samithsachidanandan/human-face-emotions
+
+Video - Violence:
+https://www.kaggle.com/datasets/mohamedmustafa/real-life-violence-situations-dataset -4gb
+
+Audio - Bhgwat gita
+https://www.kaggle.com/datasets/murtadhanajim/gender-recognition-by-voiceoriginal 

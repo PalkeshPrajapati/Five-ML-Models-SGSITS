@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}ML Models Hub — Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="gradient-text">ML Models</span> Hub
+        </h1>
+        <p class="hero-subtitle">
+            5 AI-powered models at your fingertips. Upload your data and get instant predictions
+            across Audio, Video, Image, Text, and Numeric domains.
+        </p>
+    </div>
+</section>
+
+<!-- Model Cards Grid -->
+<section class="cards-section">
+    <div class="cards-grid">
+        <!-- Audio -->
+        <a href="/audio" class="model-card" id="card-audio">
+            <div class="card-glow audio-glow"></div>
+            <div class="card-icon">🎙️</div>
+            <h2 class="card-title">Audio</h2>
+            <h3 class="card-model-name">Gender Recognition by Voice</h3>
+            <p class="card-desc">Upload a <strong>.wav</strong> audio recording and the CNN model will classify the speaker's gender as Male or Female using Mel-spectrogram analysis.</p>
+            <div class="card-tags">
+                <span class="tag">CNN</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">Librosa</span>
+            </div>
+            <div class="card-action">
+                Try it <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <!-- Video -->
+        <a href="/video" class="model-card" id="card-video">
+            <div class="card-glow video-glow"></div>
+            <div class="card-icon">🎬</div>
+            <h2 class="card-title">Video</h2>
+            <h3 class="card-model-name">Violence Detection</h3>
+            <p class="card-desc">Upload a video file and the MobileNetV2 + LSTM model will detect whether it contains <strong>violence</strong> or <strong>non-violence</strong> activity.</p>
+            <div class="card-tags">
+                <span class="tag">MobileNetV2</span>
+                <span class="tag">LSTM</span>
+                <span class="tag">OpenCV</span>
+            </div>
+            <div class="card-action">
+                Try it <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <!-- Image -->
+        <a href="/image" class="model-card" id="card-image">
+            <div class="card-glow image-glow"></div>
+            <div class="card-icon">🖼️</div>
+            <h2 class="card-title">Image</h2>
+            <h3 class="card-model-name">Face Emotion Classification</h3>
+            <p class="card-desc">Upload a face photo and the CNN will classify the emotion as <strong>Angry, Fear, Happy, Sad,</strong> or <strong>Surprise</strong>.</p>
+            <div class="card-tags">
+                <span class="tag">CNN</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">128×128</span>
+            </div>
+            <div class="card-action">
+                Try it <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <!-- Text -->
+        <a href="/text" class="model-card" id="card-text">
+            <div class="card-glow text-glow"></div>
+            <div class="card-icon">📝</div>
+            <h2 class="card-title">Text</h2>
+            <h3 class="card-model-name">Poem Genre Classification</h3>
+            <p class="card-desc">Enter a poem and BERT will classify its genre/emotion. Fine-tuned on the English Poem Dataset from Poetry Foundation.</p>
+            <div class="card-tags">
+                <span class="tag">BERT</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">NLP</span>
+            </div>
+            <div class="card-action">
+                Try it <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <!-- Numeric -->
+        <a href="/numeric" class="model-card" id="card-numeric">
+            <div class="card-glow numeric-glow"></div>
+            <div class="card-icon">🔢</div>
+            <h2 class="card-title">Numeric</h2>
+            <h3 class="card-model-name">ALS Diagnosis</h3>
+            <p class="card-desc">Enter clinical voice analysis features or upload a CSV. Logistic Regression classifies <strong>ALS</strong> vs <strong>Healthy</strong>.</p>
+            <div class="card-tags">
+                <span class="tag">Logistic Regression</span>
+                <span class="tag">scikit-learn</span>
+            </div>
+            <div class="card-action">
+                Try it <span class="arrow">→</span>
+            </div>
+        </a>
+    </div>
+</section>
+{% endblock %}

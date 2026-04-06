@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Image — Face Emotion Classification{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-icon">🖼️</div>
+    <div>
+        <h1 class="page-title">Face Emotion Classification</h1>
+        <p class="page-subtitle">Upload a face image to classify the emotion</p>
+    </div>
+</div>
+
+<div class="content-grid">
+    <div class="panel glass-panel">
+        <h2 class="panel-title">Upload Image</h2>
+        <form method="POST" enctype="multipart/form-data" id="predict-form">
+            <div class="upload-zone" id="drop-zone">
+                <div class="upload-icon">📷</div>
+                <p class="upload-text">Drag & drop a face image here</p>
+                <p class="upload-or">or</p>
+                <label class="upload-btn">
+                    Browse Files
+                    <input type="file" name="image_file" accept="image/*" id="file-input" hidden>
+                </label>
+                <p class="file-name" id="file-name"></p>
+                <div class="image-preview" id="image-preview" hidden>
+                    <img id="preview-img" src="" alt="Preview">
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="btn-text">Classify Emotion</span>
+                <span class="btn-loader" hidden></span>
+            </button>
+        </form>
+
+        <div class="model-info">
+            <h3>Model Details</h3>
+            <ul>
+                <li><strong>Architecture:</strong> CNN (4 Conv blocks + Dense)</li>
+                <li><strong>Input:</strong> 128×128 RGB image</li>
+                <li><strong>Classes:</strong> Angry, Fear, Happy, Sad, Surprise</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="panel glass-panel result-panel">
+        <h2 class="panel-title">Prediction Result</h2>
+        {% if error %}
+        <div class="error-box">
+            <span class="error-icon">⚠️</span>
+            <p>{{ error }}</p>
+        </div>
+        {% elif result %}
+        <div class="result-main animate-in">
+            <div class="result-prediction emotion-result">
+                <span class="result-emoji">
+                    {% if result.prediction == 'Angry' %}😠
+                    {% elif result.prediction == 'Fear' %}😨
+                    {% elif result.prediction == 'Happy' %}😀
+                    {% elif result.prediction == 'Sad' %}😢
+                    {% else %}😮
+                    {% endif %}
+                </span>
+                <span class="result-label">{{ result.prediction }}</span>
+            </div>
+            <div class="result-confidence">
+                <span class="conf-value">{{ result.confidence }}%</span>
+                <span class="conf-label">confidence</span>
+            </div>
+        </div>
+        <div class="result-bars animate-in">
+            {% for label, prob in result.probabilities.items() %}
+            <div class="bar-row">
+                <span class="bar-label">
+                    {% if label == 'Angry' %}😠{% elif label == 'Fear' %}😨{% elif label == 'Happy' %}😀{% elif label == 'Sad' %}😢{% else %}😮{% endif %}
+                    {{ label }}
+                </span>
+                <div class="bar-track">
+                    <div class="bar-fill {% if label == result.prediction %}bar-active{% endif %}"
+                         style="width: {{ prob }}%"></div>
+                </div>
+                <span class="bar-value">{{ prob }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="result-placeholder">
+            <div class="placeholder-icon">📊</div>
+            <p>Upload an image to see predictions</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

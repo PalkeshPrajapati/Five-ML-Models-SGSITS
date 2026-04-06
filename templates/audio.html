@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Audio — Gender Recognition{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-icon">🎙️</div>
+    <div>
+        <h1 class="page-title">Gender Recognition by Voice</h1>
+        <p class="page-subtitle">Upload a <code>.wav</code> audio recording to classify the speaker's gender</p>
+    </div>
+</div>
+
+<div class="content-grid">
+    <!-- Input Panel -->
+    <div class="panel glass-panel">
+        <h2 class="panel-title">Upload Audio</h2>
+        <form method="POST" enctype="multipart/form-data" id="predict-form">
+            <div class="upload-zone" id="drop-zone">
+                <div class="upload-icon">🎵</div>
+                <p class="upload-text">Drag & drop a <strong>.wav</strong> file here</p>
+                <p class="upload-or">or</p>
+                <label class="upload-btn">
+                    Browse Files
+                    <input type="file" name="audio_file" accept=".wav" id="file-input" hidden>
+                </label>
+                <p class="file-name" id="file-name"></p>
+            </div>
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="btn-text">Analyze Audio</span>
+                <span class="btn-loader" hidden></span>
+            </button>
+        </form>
+
+        <div class="model-info">
+            <h3>Model Details</h3>
+            <ul>
+                <li><strong>Architecture:</strong> CNN (4 Conv blocks + GAP + Dense)</li>
+                <li><strong>Features:</strong> Mel Spectrograms (128 bands, 3s clips)</li>
+                <li><strong>Output:</strong> Male / Female</li>
+                <li><strong>Test Accuracy:</strong> 100%</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="panel glass-panel result-panel">
+        <h2 class="panel-title">Prediction Result</h2>
+        {% if error %}
+        <div class="error-box">
+            <span class="error-icon">⚠️</span>
+            <p>{{ error }}</p>
+        </div>
+        {% elif result %}
+        <div class="result-main animate-in">
+            <div class="result-prediction {% if result.prediction == 'Male' %}male{% else %}female{% endif %}">
+                <span class="result-emoji">{% if result.prediction == 'Male' %}👨{% else %}👩{% endif %}</span>
+                <span class="result-label">{{ result.prediction }}</span>
+            </div>
+            <div class="result-confidence">
+                <span class="conf-value">{{ result.confidence }}%</span>
+                <span class="conf-label">confidence</span>
+            </div>
+        </div>
+        <div class="result-bars animate-in">
+            {% for label, prob in result.probabilities.items() %}
+            <div class="bar-row">
+                <span class="bar-label">{{ label }}</span>
+                <div class="bar-track">
+                    <div class="bar-fill {% if label == result.prediction %}bar-active{% endif %}"
+                         style="width: {{ prob }}%"></div>
+                </div>
+                <span class="bar-value">{{ prob }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="result-placeholder">
+            <div class="placeholder-icon">📊</div>
+            <p>Upload an audio file to see predictions</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

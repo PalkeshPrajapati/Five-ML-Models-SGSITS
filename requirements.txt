@@ -1,0 +1,14 @@
+flask==3.1.0
+tensorflow
+torch
+transformers
+safetensors
+librosa
+soundfile
+opencv-python-headless
+scikit-learn
+joblib
+numpy
+pandas
+Pillow
+werkzeug

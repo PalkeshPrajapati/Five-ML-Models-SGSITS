@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Text — Poem Genre Classification{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-icon">📝</div>
+    <div>
+        <h1 class="page-title">Poem Genre Classification</h1>
+        <p class="page-subtitle">Enter a poem and BERT will classify its genre/emotion</p>
+    </div>
+</div>
+
+<div class="content-grid">
+    <div class="panel glass-panel">
+        <h2 class="panel-title">Enter Poem Text</h2>
+        <form method="POST" id="predict-form">
+            <div class="textarea-wrapper">
+                <textarea name="poem_text" id="poem-textarea"
+                          placeholder="Type or paste your poem here...&#10;&#10;Example:&#10;The sun sets low behind the hill,&#10;A golden light, the world grows still.&#10;The birds have ceased their evening song,&#10;And shadows stretch, both deep and long."
+                          rows="10">{{ poem_input or '' }}</textarea>
+                <div class="char-count"><span id="char-count">0</span> characters</div>
+            </div>
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="btn-text">Classify Genre</span>
+                <span class="btn-loader" hidden></span>
+            </button>
+        </form>
+
+        <div class="model-info">
+            <h3>Model Details</h3>
+            <ul>
+                <li><strong>Architecture:</strong> BERT-base-uncased (fine-tuned)</li>
+                <li><strong>Max Length:</strong> 256 tokens</li>
+                <li><strong>Dataset:</strong> English Poem Dataset (Poetry Foundation)</li>
+                <li><strong>Genres:</strong> 6 emotion-based categories</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="panel glass-panel result-panel">
+        <h2 class="panel-title">Prediction Result</h2>
+        {% if error %}
+        <div class="error-box">
+            <span class="error-icon">⚠️</span>
+            <p>{{ error }}</p>
+        </div>
+        {% elif result %}
+        <div class="result-main animate-in">
+            <div class="result-prediction text-result">
+                <span class="result-emoji">🏷️</span>
+                <span class="result-label">{{ result.prediction }}</span>
+            </div>
+            <div class="result-confidence">
+                <span class="conf-value">{{ result.confidence }}%</span>
+                <span class="conf-label">confidence</span>
+            </div>
+        </div>
+        <div class="result-bars animate-in">
+            {% for label, prob in result.probabilities.items() %}
+            <div class="bar-row">
+                <span class="bar-label">{{ label }}</span>
+                <div class="bar-track">
+                    <div class="bar-fill {% if label == result.prediction %}bar-active{% endif %}"
+                         style="width: {{ prob }}%"></div>
+                </div>
+                <span class="bar-value">{{ prob }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="result-placeholder">
+            <div class="placeholder-icon">📊</div>
+            <p>Enter a poem to see genre predictions</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const textarea = document.getElementById('poem-textarea');
+    const counter = document.getElementById('char-count');
+    if (textarea && counter) {
+        const update = () => counter.textContent = textarea.value.length;
+        textarea.addEventListener('input', update);
+        update();
+    }
+</script>
+{% endblock %}

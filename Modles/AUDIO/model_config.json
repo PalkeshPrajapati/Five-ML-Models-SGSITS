@@ -1,0 +1,15 @@
+{
+  "train_mean": -55.73884963989258,
+  "train_std": 19.285715103149414,
+  "sample_rate": 22050,
+  "duration": 3,
+  "n_mels": 128,
+  "hop_length": 512,
+  "n_fft": 2048,
+  "max_len": 130,
+  "label_map": {
+    "female": 0,
+    "male": 1
+  },
+  "test_accuracy": 1.0
+}
